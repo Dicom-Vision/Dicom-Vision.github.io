@@ -125,8 +125,8 @@ google_maps:
 
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;" />
             <div class="contact-hp" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
-              <label for="cf-website">Website</label>
-              <input id="cf-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+              <label for="cf-hpx">Leave this field empty</label>
+              <input id="cf-hpx" type="text" name="hpx_check" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" />
             </div>
 
             {% if site.turnstile_site_key and site.turnstile_site_key != "" %}
@@ -169,8 +169,6 @@ google_maps:
     var form = document.getElementById("contact-form");
     if (!form) return;
 
-    var MIN_FILL_MS = 4000;
-    var loadedAt = Date.now();
     var captchaEnabled = !!form.querySelector(".cf-turnstile");
     var captchaErrorText = "{{ t.contact.form_captcha_error }}";
     var submitBtn = form.querySelector(".contact-submit");
@@ -192,11 +190,12 @@ google_maps:
         return;
       }
 
-      // Bot traps: honeypot filled or form submitted too quickly.
-      // Pretend success so bots get no signal, but send nothing.
-      var honeypotFilled =
-        form.elements.website.value !== "" || form.elements._gotcha.value !== "";
-      if (honeypotFilled || Date.now() - loadedAt < MIN_FILL_MS) {
+      // Bot trap: hidden honeypot filled. Pretend success so bots get
+      // no signal, but send nothing. The reason is logged for debugging.
+      var trapField = form.elements.hpx_check.value !== "" ? "hpx_check"
+        : form.elements._gotcha.value !== "" ? "_gotcha" : null;
+      if (trapField) {
+        console.warn("[contact-form] not sent: honeypot field filled (" + trapField + ")");
         form.reset();
         successBox.hidden = false;
         return;
