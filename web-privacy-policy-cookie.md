@@ -48,6 +48,16 @@ DATI FORNITI VOLONTARIAMENTE DALL’UTENTE
 
 L’invio facoltativo, esplicito e volontario di messaggi agli indirizzi di posta elettronica di contatto di Dicom Vision S.r.l., nonché la compilazione e l’inoltro dei moduli presenti sul Sito, comportano l’acquisizione dei dati dell’utente/mittente, necessari a rispondere, nonché di tutti i dati personali inclusi nelle comunicazioni.
 
+MODULO DI CONTATTO E PROTEZIONE ANTI-SPAM
+
+I dati inseriti nel modulo di contatto (nome, email, organizzazione, oggetto, messaggio) sono inoltrati a **Dicom Vision S.r.l.** tramite il servizio Formspree, fornito da Formspree, Inc. (USA), che li riceve e li recapita alla casella di posta del Titolare.
+
+Per proteggere il modulo da invii automatizzati (spam e abusi), il Sito utilizza **Cloudflare Turnstile**, fornito da Cloudflare, Inc. (USA). Al caricamento della pagina di contatto e al momento dell’invio, Turnstile raccoglie alcuni dati tecnici del dispositivo e del browser (ad esempio indirizzo IP, user agent, caratteristiche del browser e segnali di interazione con la pagina) al solo scopo di distinguere gli utenti reali dai sistemi automatizzati. Secondo quanto dichiarato da Cloudflare, Turnstile non utilizza cookie di profilazione e i dati non sono impiegati per finalità pubblicitarie.
+
+Il trattamento si basa sul legittimo interesse del Titolare a garantire la sicurezza del Sito e a prevenire abusi (art. 6, par. 1, lett. f) GDPR). Senza la verifica anti-spam non è possibile inviare il modulo; resta sempre possibile contattare il Titolare direttamente agli indirizzi email indicati nella presente informativa.
+
+Per maggiori informazioni: [informativa privacy di Cloudflare](https://www.cloudflare.com/privacypolicy/) e [informativa privacy di Formspree](https://formspree.io/legal/privacy-policy/).
+
 COOKIE POLICY
 
 Per le informazioni relative all’utilizzo dei cookies ed alla loro specifica identificazione, si rimanda alla cookies policy presente sul Sito.
@@ -72,6 +82,8 @@ Al di fuori degli indicati soggetti, i dati non saranno oggetto di ulteriore com
 TRASFERIMENTO DEI DATI ALL’ESTERO
 
 I dati raccolti per le finalità di cui alla presente informativa non saranno comunicati a terzi, ad esclusione dei soggetti di cui al punto precedente, né diffusi e/o trasferiti all’estero, presso Società od altre entità site al di fuori del territorio comunitario. I dati potranno essere salvati sul server in cui risiede il sito stesso all’estero. Il Titolare dichiara di aver individuato fornitori di servizi in cloud che garantiscono livelli di sicurezza, così come richiesti dal Reg. UE 2016/679.
+
+Fanno eccezione i dati trattati tramite il modulo di contatto, che possono essere trasferiti negli Stati Uniti ai fornitori Cloudflare, Inc. e Formspree, Inc. (si veda la sezione “Modulo di contatto e protezione anti-spam”). Tali trasferimenti avvengono sulla base delle garanzie previste dal Capo V del GDPR, quali l’adesione all’EU-U.S. Data Privacy Framework o le clausole contrattuali standard approvate dalla Commissione europea.
 
 REVOCA DEL CONSENSO
 
