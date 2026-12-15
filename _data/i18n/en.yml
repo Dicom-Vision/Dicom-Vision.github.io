@@ -263,6 +263,7 @@ contact:
   form_success_title: "Message sent!"
   form_success_text: "Thank you for contacting us. We will get back to you as soon as possible."
   form_error: "Something went wrong while sending your message. Please try again or write to us directly at info@dicom.vision."
+  form_captcha_error: "Please complete the anti-spam verification and try again."
   form_required_note: "Required fields"
 
 # --- 404 ---

@@ -268,6 +268,7 @@ contact:
   form_success_title: "Messaggio inviato!"
   form_success_text: "Grazie per averci contattato. Ti risponderemo il prima possibile."
   form_error: "Si è verificato un errore durante l'invio. Riprova oppure scrivici direttamente a info@dicom.vision."
+  form_captcha_error: "Completa la verifica anti-spam e riprova."
   form_required_note: "Campi obbligatori"
 
 # --- 404 ---

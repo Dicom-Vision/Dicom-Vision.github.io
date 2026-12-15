@@ -6,6 +6,8 @@ tagline: "AI-Powered Medical Imaging Platform"
 lang: "en"
 locale: "en_US"
 support_url: "https://dicomvision.atlassian.net/servicedesk/customer/portals"
+# Cloudflare Turnstile (anti-spam for the contact form). Public site key; leave empty to disable.
+turnstile_site_key: "0x4AAAAAAGwiPVCtG7AWEXRz"
 permalink: "/:title"
 
 # Pricing (Stripe-derived)

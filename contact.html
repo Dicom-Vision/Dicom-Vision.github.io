@@ -124,6 +124,14 @@ google_maps:
             </div>
 
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;" />
+            <div class="contact-hp" aria-hidden="true">
+              <label for="cf-website">Website</label>
+              <input id="cf-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            {% if site.turnstile_site_key and site.turnstile_site_key != "" %}
+            <div class="cf-turnstile contact-captcha" data-sitekey="{{ site.turnstile_site_key }}" data-language="{{ site.lang }}" data-theme="light"></div>
+            {% endif %}
             <input type="hidden" name="_subject" id="cf-mail-subject" value="[dicom.vision] New contact request" />
             <input type="hidden" name="language" value="{{ site.lang }}" />
             <input type="hidden" name="source_site" value="{{ site.url }}" />
@@ -153,17 +161,26 @@ google_maps:
 
 {% include footer.html %}
 
+{% if site.turnstile_site_key and site.turnstile_site_key != "" %}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{% endif %}
 <script>
   (function () {
     var form = document.getElementById("contact-form");
     if (!form) return;
 
+    var MIN_FILL_MS = 4000;
+    var loadedAt = Date.now();
+    var captchaEnabled = !!form.querySelector(".cf-turnstile");
+    var captchaErrorText = "{{ t.contact.form_captcha_error }}";
     var submitBtn = form.querySelector(".contact-submit");
     var successBox = form.querySelector(".contact-feedback-success");
     var errorBox = form.querySelector(".contact-feedback-error");
     var subjectSelect = document.getElementById("cf-subject");
     var mailSubject = document.getElementById("cf-mail-subject");
     var submitLabel = submitBtn.textContent;
+    var errorText = errorBox.querySelector("p");
+    var errorDefaultText = errorText.textContent;
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -174,6 +191,26 @@ google_maps:
         form.reportValidity();
         return;
       }
+
+      // Bot traps: honeypot filled or form submitted too quickly.
+      // Pretend success so bots get no signal, but send nothing.
+      var honeypotFilled =
+        form.elements.website.value !== "" || form.elements._gotcha.value !== "";
+      if (honeypotFilled || Date.now() - loadedAt < MIN_FILL_MS) {
+        form.reset();
+        successBox.hidden = false;
+        return;
+      }
+
+      if (captchaEnabled) {
+        var tokenField = form.querySelector('[name="cf-turnstile-response"]');
+        if (!tokenField || !tokenField.value) {
+          errorText.textContent = captchaErrorText;
+          errorBox.hidden = false;
+          return;
+        }
+      }
+      errorText.textContent = errorDefaultText;
 
       mailSubject.value =
         "[dicom.vision] " + subjectSelect.value + " - " + form.elements.name.value;
@@ -201,6 +238,10 @@ google_maps:
         .finally(function () {
           submitBtn.disabled = false;
           submitBtn.textContent = submitLabel;
+          // Turnstile tokens are single-use: get a fresh one for any resubmission.
+          if (captchaEnabled && window.turnstile) {
+            window.turnstile.reset(form.querySelector(".cf-turnstile"));
+          }
         });
     });
   })();

@@ -105,6 +105,20 @@
   margin-bottom: 1.5rem;
 }
 
+// Honeypot: invisible to humans, filled by naive bots
+.contact-hp {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-captcha {
+  margin: 0.25rem 0 1rem;
+}
+
 .contact-field {
   margin-bottom: 1.15rem;
 
