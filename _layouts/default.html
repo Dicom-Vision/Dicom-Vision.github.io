@@ -164,7 +164,7 @@
     <link
       rel="stylesheet"
       type="text/css"
-      href="{{ '/assets/css/main.css' | relative_url }}"
+      href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}"
     />
     <!--page wise css-->
     {% if page.custom_css -%} {%- for stylesheet in page.custom_css -%}
